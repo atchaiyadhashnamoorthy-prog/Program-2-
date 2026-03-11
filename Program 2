@@ -1,0 +1,20 @@
+class Solution:
+    def missingNum(self, arr):
+        n = len(arr)
+        
+        # Step 1: Cyclic Sort - Place each number at its correct index
+        for i in range(n):
+            # Check if arr[i] is a positive number within range [1, n]
+            # and ensure it's not already at its correct spot
+            while 1 <= arr[i] <= n and arr[i] != arr[arr[i] - 1]:
+                # Swap current element with the element at its target index
+                correct_idx = arr[i] - 1
+                arr[i], arr[correct_idx] = arr[correct_idx], arr[i]
+        
+        # Step 2: Scan for the first gap
+        for i in range(n):
+            if arr[i] != i + 1:
+                return i + 1
+        
+        # Step 3: If 1 to n are all present, the missing number is n + 1
+        return n + 1
